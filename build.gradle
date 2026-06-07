@@ -5,6 +5,18 @@ plugins {
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+// Ensure compilation targets Java 25
+tasks.withType(JavaCompile) {
+    options.release = 25
+}
+
+
 repositories {
     mavenCentral()
 }
