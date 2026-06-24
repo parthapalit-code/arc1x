@@ -202,7 +202,7 @@ public final class Arc<T> implements AutoCloseable {
                 consumerBitIndex = findNextWithDifferentLeftmostBit(oldMask);
                 newMask = oldMask | consumerBitIndex;
             } while (!allConsumerMask.compareAndSet(oldMask, newMask));
-            return new ConsumerToken<>((1L << consumerBitIndex));
+            return new ConsumerToken<>(consumerBitIndex);
         }
     }
 
